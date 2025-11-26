@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>𝑺𝑯𝑶𝑼𝑹𝑨 𝑾𝑬𝑩𝑺𝑰𝑻𝑬</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #000; /* أسود */
+      color: #fff;
+      transition: all 0.5s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* تأثير ضباب أزرق */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,102,255,0.05);
+      pointer-events: none;
+      z-index: 1000;
+      animation: fogMove 20s linear infinite;
+    }
+    @keyframes fogMove {
+      0% {transform: translate(0,0);}
+      50% {transform: translate(50px,50px);}
+      100% {transform: translate(0,0);}
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    /* بطاقة مع صورة */
+    .profile-card {
+      background: linear-gradient(145deg, #000000, #0a0f1f);
+      border: 2px solid #1e90ff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,102,255,0.3);
+      margin-bottom: 40px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 25px rgba(0,102,255,0.8);
+    }
+    .profile-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #1e90ff;
+      margin-bottom: 15px;
+    }
+    .profile-card h2 { margin: 0; font-size: 2em; color: #fff; }
+    .profile-card p { margin: 10px 0; color: #d0d8ff; line-height: 1.5; }
+    .profile-card .profile-more { display: none; margin-top: 10px; font-size: 0.95em; color: #9ab4ff; }
+    .show-more-btn {
+      margin-top: 10px; display: inline-block;
+      background-color: transparent; border: 1px solid #1e90ff;
+      color: #4da6ff; padding: 8px 15px; border-radius: 6px;
+      cursor: pointer; font-size: 0.95em; transition: 0.3s ease;
+    }
+    .show-more-btn:hover { background-color: #1e90ff; color: #fff; }
+
+    /* بطاقة بدون صورة */
+    .message-card {
+      background: linear-gradient(145deg, #000000, #0a0f1f);
+      border: 2px solid #1e90ff;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 40px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,102,255,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .message-card:hover { transform: translateY(-5px); box-shadow: 0 6px 25px rgba(0,102,255,0.8); }
+    .message-card h3 { margin: 0; font-size: 1.8em; color: #fff; }
+    .message-card p { margin: 10px 0; color: #d0d8ff; line-height: 1.5; }
+    .message-card .message-more { display: none; margin-top: 10px; font-size: 0.95em; color: #9ab4ff; }
+
+    /* البطاقة التعريفية للأزرار */
+    .social-card {
+      background: linear-gradient(145deg, #000000, #0a0f1f);
+      border: 2px solid #1e90ff;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 40px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,102,255,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+    .social-card:hover { transform: translateY(-5px); box-shadow: 0 6px 25px rgba(0,102,255,0.8); }
+    .social-card h3 { margin: 0; font-size: 1.8em; color: #fff; margin-bottom: 15px; }
+    .social-card .social-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }
+    .social-card .social-buttons a {
+      flex: 1 1 45%;
+      text-decoration: none;
+      padding: 12px 0;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      color: #ffffff;
+      border: 2px solid #1e90ff;
+      background: linear-gradient(45deg, #4da6ff, #1e90ff, #0066ff);
+    }
+    .social-card .social-buttons a:hover { background: linear-gradient(45deg, #1e90ff, #0066ff); color: #fff; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #9ab4ff;
+      border-top: 1px solid #1e90ff;
+      margin-top: 40px;
+    }
+
+    /* أضواء LED زرقاء */
+    .led {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #4da6ff, #1e90ff, #0066ff);
+      pointer-events: none;
+      animation: ledMove 6s linear infinite;
+      z-index: 1001;
+    }
+    @keyframes ledMove {
+      0%{transform: translate(0,0);}
+      25%{transform: translate(50px,40px);}
+      50%{transform: translate(-60px,20px);}
+      75%{transform: translate(40px,-30px);}
+      100%{transform: translate(0,0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- أضواء LED -->
+  <div class="led" style="top:0; left:0;"></div>
+  <div class="led" style="top:0; right:0;"></div>
+  <div class="led" style="bottom:0; left:0;"></div>
+  <div class="led" style="bottom:0; right:0;"></div>
+
+  <div class="container">
+
+    <!-- بطاقة مع صورة -->
+    <div class="profile-card" data-aos="fade-up">
+      <img src="شورا.jpg" alt="𝕤𝕙𝕠𝕦𝕣𝕒..">
+      <h2>𝕤𝕙𝕠𝕦𝕣𝕒..</h2>
+      <p>بعرف عن نفسيي</p>
+      <p class="profile-more">𝑯𝑴𝑴, 𝑴𝒀 𝑵𝑨𝑴𝑬 𝑰𝑺 𝑹𝑬𝑬𝑴, 𝑰'𝑴 𝑺𝒀𝑹𝑰𝑨𝑵, 𝑰'𝑴 14 𝒀𝑬𝑨𝑹𝑺 𝑶𝑳𝑫, 𝑴𝒀 𝑩𝑰𝑹𝑻𝑯𝑫𝑨𝒀 𝑰𝑺 𝑴𝑨𝒀 9𝑻𝑯, 𝑴𝒀 𝑭𝑨𝑽𝑶𝑹𝑰𝑻𝑬 𝑪𝑶𝑳𝑶𝑹 𝑰𝑺 𝑩𝑳𝑨𝑪𝑲, 𝑴𝒀 𝑷𝑬𝑹𝑺𝑶𝑵𝑨𝑳𝑰𝑻𝒀 𝑻𝒀𝑷𝑬 𝑰𝑺 𝑰𝑵𝑻𝑷, 𝑴𝒀 𝑭𝑨𝑽𝑶𝑹𝑰𝑻𝑬 𝑷𝑬𝑹𝑺𝑶𝑵 𝑰𝑺 𝒁𝑬𝑹𝑶, 𝑨𝑯, 𝑨𝑵𝑫 𝑻𝑯𝑨𝑻'𝑺 𝑰𝑻...</p>
+      <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+    </div>
+
+    <!-- بطاقة بدون صورة -->
+    <div class="message-card" data-aos="fade-up">
+      <h3>بعض الاشياء الي احبها</h3>
+      <p>همم بحب انام اسمع اغاني اتعلم اكل اتمشى ارسم اتابع انمي،مانهوا،كيدراما،روايات...</p>
+      <p class="message-more">ريم عمتكم 💗  الانستا تبعي تحت وبس بااي </p>
+      <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+    </div>
+
+    <!-- بطاقة التواصل -->
+    <div class="social-card" data-aos="fade-up">
+      <h3>حسابات 𝑺𝑯𝑶𝑼𝑹𝑨</h3>
+      <div class="social-buttons">
+        <a href="https://www.instagram.com/yohan.369?igsh=MTM5bmE1YnljYTc0ZQ==" target="_blank">
+          <i class="fab fa-instagram"></i> انستا
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 موقع تعريفي عن 𝑴💗𝑹 - جميع الحقوق محفوظة
+    <br>
+    مع تحيات المبرمج 𝑴💗𝑹..🖤
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: false
+    });
+
+    function toggleMore(btn) {
+      const moreText = btn.previousElementSibling;
+      if (moreText.style.display === "none" || moreText.style.display === "") {
+        moreText.style.display = "block";
+        btn.textContent = "إخفاء التفاصيل";
+      } else {
+        moreText.style.display = "none";
+        btn.textContent = "عرض المزيد";
+      }
+    }
+  </script>
+
+</body>
+</html>
